@@ -1,0 +1,242 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Love Proposal</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* main card */
+
+.container{
+background:rgba(0,0,0,0.5);
+padding:40px;
+border-radius:25px;
+box-shadow:0 0 40px rgba(255,255,255,0.4);
+max-width:420px;
+}
+
+/* names */
+
+.names{
+font-size:32px;
+margin-bottom:10px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+
+#text{
+font-size:24px;
+margin:20px 0;
+}
+
+/* buttons */
+
+button{
+padding:12px 28px;
+font-size:18px;
+border:none;
+border-radius:12px;
+margin:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#yes{
+background:#00c853;
+color:white;
+}
+
+#no{
+background:red;
+color:white;
+position:absolute;
+}
+
+/* love letter */
+
+#letter{
+display:none;
+margin-top:20px;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* image box */
+
+.image-box{
+width:320px;
+height:240px;
+margin:20px auto;
+overflow:hidden;
+border-radius:20px;
+border:4px solid white;
+box-shadow:0 0 20px pink;
+}
+
+.image-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center;
+}
+
+/* hearts animation */
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(100vh);}
+}
+
+/* fireworks */
+
+.fire{
+position:absolute;
+font-size:28px;
+animation:boom 1s infinite;
+}
+
+@keyframes boom{
+0%{transform:scale(1);}
+50%{transform:scale(2);}
+100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="names">Sumayya ❤️ Mudassir</div>
+
+<h1 id="text"></h1>
+
+<button id="yes">Yes ❤️</button>
+<button id="no">No 😅</button>
+
+<div id="letter">
+
+<h2>My Love Letter 💌</h2>
+
+<p>
+From the moment I met you, my life became more beautiful.
+Every smile of yours is my happiness.
+Will you stay with me forever?
+</p>
+
+<div class="image-box">
+<img src="couple.jpeg">
+</div>
+
+<h2>You're now permanently my husband 💍❤️</h2>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let message="Will You Marry Me? 💍";
+let i=0;
+
+function typing(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(typing,90);
+}
+}
+
+typing();
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",function(){
+
+let x=Math.random()*(window.innerWidth-100);
+let y=Math.random()*(window.innerHeight-50);
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+});
+
+document.getElementById("yes").onclick=function(){
+
+document.getElementById("letter").style.display="block";
+
+let music=document.getElementById("music");
+music.play();
+
+for(let i=0;i<70;i++){
+
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+}
+
+for(let i=0;i<20;i++){
+
+let fire=document.createElement("div");
+fire.innerHTML="✨";
+fire.className="fire";
+
+fire.style.left=Math.random()*100+"vw";
+fire.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(fire);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
